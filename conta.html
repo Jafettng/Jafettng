@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="IE-edge">
+        <title>Contador de Billetes y Monedas</title>
+
+        <!--Icono-->
+        <link rel="shortcut icon" href="" type="image/x-icon">
+
+        <!----- Configuracion deMeta etiquetas para que funcione nuestra PWA ----->
+
+        <!--Color de la App-->
+        <meta name="theme-color" content="#FB314E"/>
+
+        <!--Optimizacion para movil-->
+        <meta name="MobileOptimized" content="width"/>
+        <meta name="HandheldFriendly" content="true"/>
+
+        <!--Etiquetas para Apple-->
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <link  rel="apple-touch-icon" href=""/>
+        <link rel="apple-touch-startup-image" href=""/>
+
+        <!--Configuracion general PWA-->
+        <!--<link rel="manifest" href="Manifest.json"/>-->
+
+        <!--Fin configuracion meta etiquetas ------------->
+
+
+        <!--Llamar otros archivos -->
+        <!--<script defer src="js/all.js"></script>JS iconos svg-->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <link href="contaStyle.css" rel="stylesheet" type="text/css">
+        <!--<link href = "Style.css" rel = "stylesheet"  type="text/css">
+        <script src="Main.js"></script> -->
+
+        <!--Llamar Bootstrap-->
+        <!--<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">-->
+
+        <style>
+        :root {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+        }
+        body {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px;
+            background: #e6f5e6;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #2f5e2f;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .column {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 280px;
+            box-sizing: border-box;
+        }
+        .monedas {
+            background: #d7f7d7;
+        }
+        .billetes {
+            background: #bdecb6;
+        }
+        h2 {
+            text-align: center;
+            color: #2f5e2f;
+            margin-top: 0;
+        }
+        .coin-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        button.coin {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid #7ecb7e;
+            background: #a8e6a8;
+            color: #1c471c;
+            cursor: pointer;
+            min-width: 80px;
+            font-weight: 600;
+            transition: background 0.2s;
+            user-select: none;
+        }
+        button.coin:hover {
+            background: #8fdc8f;
+        }
+        .amount, .subtotal {
+            width: 100px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+            color: #2f5e2f;
+        }
+        .summary {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            color: #2f5e2f;
+        }
+        .total-general {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: 700;
+        color: #1b4a1b;
+        }
+        #reset {
+            display: block;
+            margin: 25px auto 0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid #7ecb7e;
+            background: #a8e6a8;
+            color: #1c471c;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #reset:hover {
+            background: #8fdc8f;
+        }
+
+        /* ---- Estilos responsive ---- */
+        @media (max-width: 700px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .column {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            h2 {
+                font-size: 18px;
+            }
+            button.coin, #reset {
+                width: 100%;
+                max-width: 220px;
+                margin: 0 auto;
+                display: block;
+            }
+            .coin-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+            .amount, .subtotal {
+                width: auto;
+            }
+        }
+        </style>
+    </head>
+    <body>
+        <h1>Contador de Billetes y Monedas</h1>
+
+        <div class="container">
+            <!-- Monedas -->
+            <div class="column monedas">
+                <h2>Monedas</h2>
+
+                <div class="coin-row" data-value="1">
+                    <button class="coin">$1</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="coin-row" data-value="2">
+                    <button class="coin">$2</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="coin-row" data-value="5">
+                    <button class="coin">$5</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="coin-row" data-value="10">
+                    <button class="coin">$10</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="summary">Total Monedas: <span id="totalMonedas">$0</span></div>
+            </div>
+
+            <!-- Billetes -->
+            <div class="column billetes">
+            <h2>Billetes</h2>
+
+                <div class="coin-row"data-value="20">
+                    <button class="coin">$20</button>
+                    <div class="amount">0div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="coin-row" data-value="50">
+                    <button class="coin">$50</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="coin-row" data-value="100">
+                    <button class="coin">$100</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="coin-row" data-value="200">
+                    <button class="coin">$200</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="coin-row" data-value="500">
+                    <button class="coin">$500</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="coin-row" data-value="1000">
+                    <button class="coin">$1000</button>
+                    <div class="amount">0</div>
+                    <div class="subtotal">$0</div>
+                </div>
+
+                <div class="summary">Total Billetes: <span id="totalBilletes">$0</span></div>
+            </div>
+        </div>
+
+        <div class="total-general">Total General: <span id="totalDisplay">$0</span></div>
+
+        <button id="reset">Limpiar todo</button>
+
+    <script>
+        const allRows = document.querySelectorAll('.coin-row');
+        const totalMonedasEl = document.getElementById('totalMonedas');
+        const totalBilletesEl = document.getElementById('totalBilletes');
+        const totalDisplay = document.getElementById('totalDisplay');
+        const resetBtn = document.getElementById('reset');
+
+        function fmt(pesos) {
+            return new Intl.NumberFormat('es-MX', {
+                style: 'currency',
+                currency: 'MXN',
+                minimumFractionDigits: 0
+            }).format(pesos);
+        }
+
+        function updateTotals() {
+            let totalMonedas = 0;
+            let totalBilletes = 0;
+
+            allRows.forEach(row => {
+                const subtotal = parseInt(row.querySelector('.subtotal').textContent.replace(/[^0-9.-]/g, '')) || 0;
+                const value = parseInt(row.dataset.value);
+                if (value <= 10) totalMonedas += subtotal;
+                else totalBilletes += subtotal;
+            });
+
+            totalMonedasEl.textContent = fmt(totalMonedas);
+            totalBilletesEl.textContent = fmt(totalBilletes);
+            totalDisplay.textContent = fmt(totalMonedas + totalBilletes);
+        }
+
+        allRows.forEach(row => {
+            const value = Number(row.dataset.value);
+            const button = row.querySelector('.coin');
+            const amount = row.querySelector('.amount');
+            const subtotal = row.querySelector('.subtotal');
+            let count = 0;
+
+            button.addEventListener('click', () => {
+                count++;
+                amount.textContent = count;
+                subtotal.textContent = fmt(value * count);
+                updateTotals();
+            });
+
+            button.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                if (count > 0) count--;
+                amount.textContent = count;
+                subtotal.textContent = fmt(value * count);
+                updateTotals();
+            });
+        });
+
+        resetBtn.addEventListener('click', () => {
+            allRows.forEach(row => {
+                row.querySelector('.amount').textContent = '0';
+                row.querySelector('.subtotal').textContent = '$0';
+            });
+            totalMonedasEl.textContent = '$0';
+            totalBilletesEl.textContent = '$0';
+            totalDisplay.textContent = '$0';
+        });
+    </script>
+    </body>
+</html>
